@@ -1,0 +1,9 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:${VERSION:-12.4}
+    user: ${PUID:-1000}:${PGID:-1000}
+    ports:
+      - ${PORT_TCP:-8096}:8096/tcp
+      - ${PORT_UDP:-7359}:7359/udp
+    environment:
+      - JELLYFIN_PublishedServerUrl=${PUBLISHED_SERVER_URL:-}

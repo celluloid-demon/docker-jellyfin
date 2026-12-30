@@ -1,0 +1,35 @@
+services:
+  jellyfin:
+  # image: jellyfin/jellyfin  # [REMOVED]
+    container_name: jellyfin
+  # Optional - specify the uid and gid you would like Jellyfin to use instead of root
+  # user: uid:gid                     # [REMOVED]
+
+    # [REMOVED]
+    # ports:
+    #   - 8096:8096/tcp
+    #   - 7359:7359/udp
+    # volumes:
+    #   - /path/to/config:/config
+    #   - /path/to/cache:/cache
+    #   - type: bind
+    #     source: /path/to/media
+    #     target: /media
+    #   - type: bind
+    #     source: /path/to/media2
+    #     target: /media2
+    #     read_only: true
+    #   # Optional - extra fonts to be used during transcoding with subtitle burn-in
+    #   - type: bind
+    #     source: /path/to/fonts
+    #     target: /usr/local/share/fonts/custom
+    #     read_only: true
+    # [/REMOVED]
+
+    restart: 'unless-stopped'
+    # Optional - alternative address used for autodiscovery
+    # environment:                                        # [REMOVED]
+    #   - JELLYFIN_PublishedServerUrl=http://example.com  # [REMOVED]
+    # Optional - may be necessary for docker healthcheck to pass if running in host network mode
+    # extra_hosts:                            # [REMOVED]
+    #   - 'host.docker.internal:host-gateway' # [REMOVED]

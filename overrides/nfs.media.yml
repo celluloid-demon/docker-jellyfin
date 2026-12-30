@@ -1,0 +1,12 @@
+services:
+  jellyfin:
+    volumes:
+      - media:/media
+
+volumes:
+  media:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=${NFS_ADDRESS}${NFS_VER:-,nfsvers=4.2}${MEDIA_HARD:-,hard}${MEDIA_SOFT:-}${MEDIA_NOLOCK:-}${MEDIA_RW:-,rw}${MEDIA_NOATIME:-}
+      device: "${NFS_VOLUMES}/media"

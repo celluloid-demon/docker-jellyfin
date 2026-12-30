@@ -1,0 +1,6 @@
+services:
+  jellyfin:
+    volumes:
+      - ${VOLUMES}/cache:/cache
+      - ${VOLUMES}/config:/config
+      - ${VOLUMES}/media:/media

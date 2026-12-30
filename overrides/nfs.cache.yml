@@ -1,0 +1,12 @@
+services:
+  jellyfin:
+    volumes:
+      - cache:/cache
+
+volumes:
+  cache:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=${NFS_ADDRESS}${NFS_VER:-,nfsvers=4.2}${CACHE_HARD:-}${CACHE_SOFT:-,soft}${CACHE_NOLOCK:-}${CACHE_RW:-,rw}${CACHE_NOATIME:-}
+      device: "${NFS_VOLUMES}/cache"

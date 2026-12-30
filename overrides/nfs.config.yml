@@ -1,0 +1,12 @@
+services:
+  jellyfin:
+    volumes:
+      - config:/config
+
+volumes:
+  config:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=${NFS_ADDRESS}${NFS_VER:-,nfsvers=4.2}${CONFIG_HARD:-,hard}${CONFIG_SOFT:-}${CONFIG_NOLOCK:-}${CONFIG_RW:-,rw}${CONFIG_NOATIME:-}
+      device: "${NFS_VOLUMES}/config"
